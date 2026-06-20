@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Bingo Bing - The ultimate multiplayer bingo game. Play with friends, unlock power-ups, and compete on the global leaderboard!"
+    />
+    <link rel="icon" type="image/png" href="./Logo.png">
+    <meta name="theme-color" content="#8B5CF6" />
+    <title>Bingo Bing - Multiplayer Bingo Game</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #8b5cf6;
+        --primary-dark: #7c3aed;
+        --accent: #ffd700;
+        --accent-light: #fff44f;
+        --dark-bg: #0f172a;
+        --card-bg: #1e293b;
+        --text-primary: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --success: #10b981;
+        --danger: #ef4444;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1f3a 100%);
+        color: var(--text-primary);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      header {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 2px solid var(--primary);
+        z-index: 1000;
+        padding: 1rem 2rem;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      nav ul {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      nav a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: color 0.3s;
+        font-weight: 500;
+      }
+
+      nav a:hover {
+        color: var(--accent);
+      }
+
+      .cta-button {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: bold;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+      }
+
+      .hero {
+        margin-top: 80px;
+        padding: 4rem 2rem;
+        text-align: center;
+        background: linear-gradient(
+          180deg,
+          rgba(139, 92, 246, 0.1) 0%,
+          transparent 100%
+        );
+      }
+
+      .hero-content {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, var(--accent), var(--accent-light));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero p {
+        font-size: 1.3rem;
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+      }
+
+      .button-secondary {
+        background: transparent;
+        border: 2px solid var(--primary);
+        color: var(--primary);
+        padding: 0.75rem 1.5rem;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .button-secondary:hover {
+        background: var(--primary);
+        color: white;
+      }
+
+      .features {
+        padding: 4rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .feature-card {
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.1),
+          rgba(255, 215, 0, 0.05)
+        );
+        border: 2px solid rgba(139, 92, 246, 0.2);
+        padding: 2rem;
+        border-radius: 15px;
+        transition: all 0.3s;
+      }
+
+      .feature-card:hover {
+        border-color: var(--primary);
+        box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+        transform: translateY(-5px);
+      }
+
+      .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      .feature-card h3 {
+        color: var(--accent);
+        margin-bottom: 0.5rem;
+        font-size: 1.3rem;
+      }
+
+      .feature-card p {
+        color: var(--text-secondary);
+      }
+
+      .how-to-play {
+        padding: 4rem 2rem;
+        background: linear-gradient(
+          180deg,
+          rgba(139, 92, 246, 0.05) 0%,
+          transparent 100%
+        );
+      }
+
+      .how-to-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .steps {
+        display: grid;
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .step {
+        display: flex;
+        gap: 1.5rem;
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 15px;
+        border-left: 4px solid var(--primary);
+      }
+
+      .step-number {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+      }
+
+      .step-content h4 {
+        color: var(--accent);
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+      }
+
+      .stats {
+        padding: 4rem 2rem;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        max-width: 1000px;
+        margin: 2rem auto;
+      }
+
+      .stat-card {
+        text-align: center;
+        padding: 2rem;
+        background: var(--card-bg);
+        border: 2px solid var(--primary);
+        border-radius: 15px;
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        color: var(--accent);
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+      }
+
+      .faq {
+        padding: 4rem 2rem;
+        background: linear-gradient(
+          180deg,
+          rgba(139, 92, 246, 0.05) 0%,
+          transparent 100%
+        );
+      }
+
+      .faq-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .faq-item {
+        margin-bottom: 1.5rem;
+        background: var(--card-bg);
+        border: 2px solid var(--primary);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .faq-question {
+        padding: 1.5rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.1),
+          transparent
+        );
+        transition: all 0.3s;
+      }
+
+      .faq-question:hover {
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.2),
+          transparent
+        );
+      }
+
+      .faq-question h4 {
+        color: var(--accent);
+      }
+
+      .faq-toggle {
+        font-size: 1.5rem;
+        color: var(--primary);
+        transition: transform 0.3s;
+      }
+
+      .faq-toggle.active {
+        transform: rotate(180deg);
+      }
+
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s;
+        padding: 0 1.5rem;
+      }
+
+      .faq-answer.active {
+        max-height: 300px;
+        padding: 1.5rem;
+      }
+
+      .legal-links {
+        padding: 4rem 2rem;
+      }
+
+      .legal-content {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .legal-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .legal-card {
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 15px;
+        border: 2px solid var(--primary);
+        transition: all 0.3s;
+      }
+
+      .legal-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+      }
+
+      .legal-card h3 {
+        color: var(--accent);
+        margin-bottom: 1rem;
+      }
+
+      .legal-card a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: bold;
+        display: inline-block;
+        margin-top: 1rem;
+      }
+
+      .legal-card a:hover {
+        color: var(--accent);
+      }
+
+      footer {
+        background: var(--card-bg);
+        border-top: 2px solid var(--primary);
+        padding: 3rem 2rem;
+        margin-top: 4rem;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-section h4 {
+        color: var(--accent);
+        margin-bottom: 1rem;
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section ul li {
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-section a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-section a:hover {
+        color: var(--accent);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(139, 92, 246, 0.2);
+        padding-top: 2rem;
+        text-align: center;
+        color: var(--text-secondary);
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 1rem;
+      }
+
+      .social-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: var(--primary);
+        border-radius: 50%;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+
+      .social-links a:hover {
+        background: var(--accent);
+        transform: translateY(-3px);
+      }
+
+      @media (max-width: 768px) {
+        header {
+          padding: 1rem;
+        }
+
+        nav ul {
+          gap: 1rem;
+          font-size: 0.9rem;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .step {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .step-number {
+          align-self: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <div class="logo">🎲 Bingo Bing</div>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-to">How to Play</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#legal">Legal</a></li>
+        </ul>
+        <a href="https://www.amazon.in/dp/B0H62LB7ZX" class="cta-button"
+          >Download Now</a
+        >
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Welcome to Bingo Bing</h1>
+        <p>
+          Experience the Ultimate Multiplayer Bingo Game with Friends,
+          Power-ups, and Global Leaderboards
+        </p>
+        <div class="hero-buttons">
+          <a href="https://www.amazon.in/dp/B0H62LB7ZX" class="cta-button"
+            >Download on Amazon Appstore</a
+          >
+          <a href="#features" class="button-secondary">Learn More</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+      <h2 class="section-title">Why You'll Love Bingo Bing</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">👥</div>
+          <h3>Multiplayer Mode</h3>
+          <p>
+            Play live bingo with friends and players from around the world in
+            real-time rooms.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Power-ups & Abilities</h3>
+          <p>
+            Use strategic power-ups like Freeze, Remove Mark, and more to gain
+            the upper hand in matches.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Missions & Achievements</h3>
+          <p>
+            Complete daily missions and unlock achievements while earning
+            rewards and XP.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏆</div>
+          <h3>Global Leaderboards</h3>
+          <p>
+            Compete against players worldwide and climb the rankings to prove
+            your bingo mastery.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h3>Customization</h3>
+          <p>
+            Unlock unique board skins, daub styles, and avatars to express your
+            personality.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💰</div>
+          <h3>Premium Shop</h3>
+          <p>
+            Purchase coins and premium items to enhance your gameplay and unlock
+            exclusive content.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎁</div>
+          <h3>Daily Rewards</h3>
+          <p>
+            Log in daily to claim rewards, mystery boxes, and exclusive bonuses.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <h3>Live Chat</h3>
+          <p>
+            Chat with opponents and friends in real-time during matches to make
+            it more fun.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Play Section -->
+    <section class="how-to-play" id="how-to">
+      <div class="how-to-content">
+        <h2 class="section-title">How to Play</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Download & Create Account</h4>
+              <p>
+                Download Bingo Bing from Amazon Appstore and create your account
+                with your email or social login.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Choose Your Game Mode</h4>
+              <p>
+                Select between multiplayer matches with friends, random
+                opponents, or play classic single-player bingo.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Mark Your Numbers</h4>
+              <p>
+                Tap on numbers as they're called. First to complete a line,
+                column, or full card wins the round!
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h4>Use Power-ups Strategically</h4>
+              <p>
+                Deploy power-ups to freeze opponents, remove marks, or gain
+                extra benefits to dominate the game.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <h4>Win & Collect Rewards</h4>
+              <p>
+                Earn coins, XP, and achievements. Climb the leaderboards and
+                unlock exclusive skins and items.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+      <h2 class="section-title">By The Numbers</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">10K+</div>
+          <div class="stat-label">Active Players</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">500K+</div>
+          <div class="stat-label">Games Played</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">4.8★</div>
+          <div class="stat-label">App Rating</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Player Support</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+      <div class="faq-content">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <h4>Is Bingo Bing free to play?</h4>
+            <span class="faq-toggle">▼</span>
+          </div>
+          <div class="faq-answer">
+            Yes, Bingo Bing is completely free to download and play! We offer
+            optional in-app purchases for premium cosmetics and convenience
+            items, but the core game is 100% free.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <h4>Can I play with my friends?</h4>
+            <span class="faq-toggle">▼</span>
+          </div>
+          <div class="faq-answer">
+            Absolutely! You can create a private room and send invitations to
+            friends, or join public rooms to play with random players worldwide.
+            Live multiplayer is at the core of Bingo Bing!
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <h4>How do I get coins?</h4>
+            <span class="faq-toggle">▼</span>
+          </div>
+          <div class="faq-answer">
+            You can earn coins by winning matches, completing daily missions,
+            claiming daily rewards, and watching rewarded ads. You can also
+            purchase coins from our premium shop if you'd like to get them
+            faster.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <h4>What are power-ups?</h4>
+            <span class="faq-toggle">▼</span>
+          </div>
+          <div class="faq-answer">
+            Power-ups are strategic abilities you can use during matches to gain
+            an advantage. Examples include Freeze (freeze opponent's board),
+            Remove Mark (remove an opponent's mark), Free Mark (mark a number
+            for free), and many more!
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <h4>Is my data safe?</h4>
+            <span class="faq-toggle">▼</span>
+          </div>
+          <div class="faq-answer">
+            Yes! We take privacy and security very seriously. All your data is
+            encrypted and stored securely. Check our detailed Privacy Policy for
+            complete information on how we handle your data.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <h4>How do I delete my account?</h4>
+            <span class="faq-toggle">▼</span>
+          </div>
+          <div class="faq-answer">
+            You can request account deletion from within the app settings, or
+            visit our dedicated account deletion page. We'll process your
+            request within 30 days as per our policy.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <h4>What devices does Bingo Bing support?</h4>
+            <span class="faq-toggle">▼</span>
+          </div>
+          <div class="faq-answer">
+            Bingo Bing is available on Android devices via Amazon Appstore. We're
+            working on bringing it to more platforms soon!
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <h4>How often are new features added?</h4>
+            <span class="faq-toggle">▼</span>
+          </div>
+          <div class="faq-answer">
+            We regularly update Bingo Bing with new features, improvements, and
+            content. Follow us for the latest updates on new game modes, skins,
+            and more!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Legal Section -->
+    <section class="legal-links" id="legal">
+      <div class="legal-content">
+        <h2 class="section-title">Legal & Support</h2>
+        <p>
+          We believe in transparency and protecting your rights. Here's where
+          you can find all important information about Bingo Bing.
+        </p>
+        <div class="legal-grid">
+          <div class="legal-card">
+            <h3>📋 Privacy Policy</h3>
+            <p>Learn how we collect, use, and protect your personal data.</p>
+            <a href="https://Bingo Bing-privacy.netlify.app/" target="_blank"
+              >Read Privacy Policy</a
+            >
+          </div>
+          <div class="legal-card">
+            <h3>🗑️ Account Deletion</h3>
+            <p>
+              Request to permanently delete your account and all associated
+              data.
+            </p>
+            <a
+              href="https://Bingo Bing-accountdeletion.netlify.app/"
+              target="_blank"
+              >Delete Account</a
+            >
+          </div>
+          <div class="legal-card">
+            <h3>📱 Download App</h3>
+            <p>Get Bingo Bing on Amazon Appstore and start playing today!</p>
+            <a href="https://www.amazon.in/dp/B0H62LB7ZX" target="_blank"
+              >Download Now</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>🎲 Bingo Bing</h4>
+          <p>
+            Experience the ultimate multiplayer bingo game with friends and
+            players worldwide.
+          </p>
+          <div class="social-links">
+            <a href="#" title="Twitter">𝕏</a>
+            <a href="#" title="Discord">💬</a>
+            <a href="#" title="Instagram">📸</a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-to">How to Play</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#legal">Legal</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Legal</h4>
+          <ul>
+            <li>
+              <a href="https://Bingo Bing-privacy.netlify.app/" target="_blank"
+                >Privacy Policy</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://Bingo Bing-accountdeletion.netlify.app/"
+                target="_blank"
+                >Account Deletion</a
+              >
+            </li>
+            <li>
+              <a href="https://www.amazon.in/dp/B0H62LB7ZX" target="_blank"
+                >Download App</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="mailto:support@Bingo Bing.com">Email Support</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; 2026 Bingo Bing. All rights reserved. Made with 💜 by Subhasmita
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      function toggleFAQ(element) {
+        const answer = element.nextElementSibling;
+        const toggle = element.querySelector(".faq-toggle");
+
+        // Close other open FAQs
+        document
+          .querySelectorAll(".faq-answer.active")
+          .forEach((openAnswer) => {
+            if (openAnswer !== answer) {
+              openAnswer.classList.remove("active");
+              openAnswer.previousElementSibling
+                .querySelector(".faq-toggle")
+                .classList.remove("active");
+            }
+          });
+
+        // Toggle current FAQ
+        answer.classList.toggle("active");
+        toggle.classList.toggle("active");
+      }
+
+      // Smooth scroll for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const href = this.getAttribute("href");
+          if (href !== "#") {
+            e.preventDefault();
+            const element = document.querySelector(href);
+            if (element) {
+              element.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
